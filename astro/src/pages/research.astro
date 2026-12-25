@@ -34,7 +34,7 @@ const contentMap = Object.fromEntries(rendered.map(r => [r.id, r.content]));
               {paper.data.pdfUrl && <a href={paper.data.pdfUrl} target="_blank" rel="noopener">PDF</a>}
             </div>
             <details class="abstract">
-              <summary>Abstract</summary>
+              <summary>{paper.data.summaryLabel}</summary>
               <div class="abstract-body">
                 <Content />
               </div>
@@ -63,7 +63,7 @@ const contentMap = Object.fromEntries(rendered.map(r => [r.id, r.content]));
               {paper.data.pdfUrl && <a href={paper.data.pdfUrl} target="_blank" rel="noopener">PDF</a>}
             </div>
             <details class="abstract">
-              <summary>Abstract</summary>
+              <summary>{paper.data.summaryLabel}</summary>
               <div class="abstract-body">
                 <Content />
               </div>
@@ -92,7 +92,7 @@ const contentMap = Object.fromEntries(rendered.map(r => [r.id, r.content]));
               {paper.data.pdfUrl && <a href={paper.data.pdfUrl} target="_blank" rel="noopener">PDF</a>}
             </div>
             <details class="abstract">
-              <summary>Abstract</summary>
+              <summary>{paper.data.summaryLabel}</summary>
               <div class="abstract-body">
                 <Content />
               </div>
