@@ -74,6 +74,7 @@ main p { max-width: 640px; }
 .paper-item { margin-bottom: 26px; }
 .paper-title { font-weight: 600; }
 .paper-meta { font-size: 15px; color: var(--muted); }
+.ra-text { font-size: 15px; padding-top: 4px; }
 .paper-links { display: flex; gap: 16px; font-size: 15px; }
 
 details.abstract summary {
