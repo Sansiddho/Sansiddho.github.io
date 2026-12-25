@@ -12,13 +12,11 @@ const contentMap = Object.fromEntries(rendered.map(r => [r.id, r.content]));
 ---
 
 <Base title="Research — Sansiddho Maity" description="Research in monetary policy, macro-finance, and financial conditions targeting.">
-  <div class="page-header">
-    <h1>Research</h1>
-  </div>
+  <h1>Research</h1>
 
   {wip.length > 0 && (
     <div class="papers-group">
-      <h2 class="section-label">Work in Progress</h2>
+      <h2>Work in Progress</h2>
       {wip.map(paper => {
         const Content = contentMap[paper.id];
         return (
@@ -47,7 +45,7 @@ const contentMap = Object.fromEntries(rendered.map(r => [r.id, r.content]));
 
   {rr.length > 0 && (
     <div class="papers-group">
-      <h2 class="section-label">Revise & Resubmit</h2>
+      <h2>Revise & Resubmit</h2>
       {rr.map(paper => {
         const Content = contentMap[paper.id];
         return (
@@ -76,7 +74,7 @@ const contentMap = Object.fromEntries(rendered.map(r => [r.id, r.content]));
 
   {published.length > 0 && (
     <div class="papers-group">
-      <h2 class="section-label">Publications</h2>
+      <h2>Publications</h2>
       {published.map(paper => {
         const Content = contentMap[paper.id];
         return (

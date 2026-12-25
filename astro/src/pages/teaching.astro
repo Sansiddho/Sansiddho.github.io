@@ -6,20 +6,15 @@ const courses = (await getCollection('teaching')).sort((a, b) => a.data.sortOrde
 ---
 
 <Base title="Teaching — Sansiddho Maity" description="Teaching experience at Monash University.">
-  <div class="page-header">
-    <h1>Teaching</h1>
-    <p class="page-desc">Teaching Associate in Economics, Monash University (Feb 2023 – present)</p>
-  </div>
+  <h1>Teaching</h1>
+  <p>Teaching Associate, Department of Economics, Monash University, 2023–present</p>
 
-  <h2 class="section-label">Courses</h2>
-
-  {courses.map(course => (
-    <div class="teaching-item">
-      <div class="teaching-header">
-        <span class="teaching-title">{course.data.title}</span>
-        <span class="teaching-code">{course.data.courseCode}</span>
-      </div>
-      <p class="teaching-meta">{course.data.venue} &middot; {course.data.dateRange}</p>
-    </div>
-  ))}
+  <ul class="course-list">
+    {courses.map(course => (
+      <li>
+        <span>{course.data.courseCode}: {course.data.title}</span>
+        <span class="course-year">{course.data.dateRange}</span>
+      </li>
+    ))}
+  </ul>
 </Base>

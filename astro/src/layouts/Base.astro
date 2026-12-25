@@ -8,6 +8,8 @@ interface Props {
 
 const { title, description = 'PhD candidate in Economics at Monash University. Research in macroeconomics, monetary policy, and macro-finance.' } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [['Home', '/'], ['Research', '/research'], ['Teaching', '/teaching'], ['CV', '/cv']];
 ---
 
 <!doctype html>
@@ -32,32 +34,32 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 </head>
   <body>
-    <nav class="site-nav">
-      <div class="container">
-        <a href="/" class="nav-name">Sansiddho Maity</a>
-        <ul class="nav-links">
-          <li><a href="/research" aria-current={Astro.url.pathname.startsWith('/research') ? 'page' : undefined}>Research</a></li>
-          <li><a href="/teaching" aria-current={Astro.url.pathname.startsWith('/teaching') ? 'page' : undefined}>Teaching</a></li>
-          <li><a href="/cv" aria-current={Astro.url.pathname.startsWith('/cv') ? 'page' : undefined}>CV</a></li>
-        </ul>
-      </div>
-    </nav>
-
-    <main>
-      <div class="container">
-        <slot />
-      </div>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container">
-        <span>© {new Date().getFullYear()} Sansiddho Maity</span>
-        <div class="footer-links">
-          <a href="mailto:sansiddho.maity@monash.edu">Email</a>
+    <div class="wrapper">
+      <header class="sidebar">
+        <p class="site-name"><a href="/">Sansiddho Maity</a></p>
+        <p class="site-role">
+          PhD Candidate<br />
+          Department of Economics<br />
+          Monash University<br />
+          <a href="mailto:sansiddho.maity@monash.edu">sansiddho.maity@monash.edu</a>
+        </p>
+        <nav aria-label="Main">
+          <ul class="nav-links">
+            {nav.map(([label, href]) => (
+              <li><a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <img src="/images/profile.jpg" alt="Sansiddho Maity" class="site-photo" />
+        <p class="site-links">
           <a href="https://linkedin.com/in/sansiddho" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/Sansiddho" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-    </footer>
+        </p>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+    </div>
   </body>
 </html>
