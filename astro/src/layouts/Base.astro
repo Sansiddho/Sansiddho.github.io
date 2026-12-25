@@ -34,6 +34,13 @@ const nav = [['Home', '/'], ['Research', '/research'], ['Teaching', '/teaching']
 
 </head>
   <body>
+    <nav class="top-nav" aria-label="Main">
+      <ul class="nav-links">
+        {nav.map(([label, href]) => (
+          <li><a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></li>
+        ))}
+      </ul>
+    </nav>
     <div class="wrapper">
       <header class="sidebar">
         <p class="site-name"><a href="/">Sansiddho Maity</a></p>
@@ -43,13 +50,6 @@ const nav = [['Home', '/'], ['Research', '/research'], ['Teaching', '/teaching']
           Monash University<br />
           <a href="mailto:sansiddho.maity@monash.edu">sansiddho.maity@monash.edu</a>
         </p>
-        <nav aria-label="Main">
-          <ul class="nav-links">
-            {nav.map(([label, href]) => (
-              <li><a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></li>
-            ))}
-          </ul>
-        </nav>
         <img src="/images/profile.jpg" alt="Sansiddho Maity" class="site-photo" />
         <p class="site-links">
           <a href="https://linkedin.com/in/sansiddho" target="_blank" rel="noopener">LinkedIn</a>
