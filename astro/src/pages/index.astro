@@ -32,15 +32,11 @@ const courses = (await getCollection('teaching')).sort((a, b) => a.data.sortOrde
   <section id="about">
     <h2>About</h2>
     <p>
-      I am a PhD student in Economics at Monash University, supervised by
+      I am a PhD student in Economics at Monash University. I study what financial markets learn from
+      central banks, and what that means for the wider economy. I am advised by
       <a href="https://al-haas.github.io/" target="_blank" rel="noopener">Alexander Haas</a>
-      and <a href="https://sites.google.com/site/benjaminwongshijie/home" target="_blank" rel="noopener">Benjamin Wong</a>. My
-      research interests are macroeconomics, macro-finance, monetary policy and financial frictions.
-    </p>
-    <p>
-      My current project measures the news in Federal Reserve announcements that interest rates do not
-      capture. My master's thesis studied how a central bank can use asset purchases to stabilize
-      financial conditions.
+      and <a href="https://sites.google.com/site/benjaminwongshijie/home" target="_blank" rel="noopener">Benjamin Wong</a>.
+      My research interests are macroeconomics, macro-finance, monetary policy and financial frictions.
     </p>
 
     {newsItems.length > 0 && (
