@@ -8,8 +8,7 @@ interface Props {
 
 const { title, description = 'PhD student in Economics at Monash University. Research in macroeconomics, monetary policy, and macro-finance.' } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const nav = [['Home', '/'], ['Research', '/research'], ['Teaching', '/teaching'], ['CV', '/cv']];
+const nav = [['About', '#top'], ['Research', '#research'], ['Teaching', '#teaching'], ['CV', '/files/Sansiddho_Maity_CV.pdf']];
 ---
 
 <!doctype html>
@@ -33,17 +32,17 @@ const nav = [['Home', '/'], ['Research', '/research'], ['Teaching', '/teaching']
 
 
 </head>
-  <body>
+  <body id="top">
     <nav class="top-nav" aria-label="Main">
       <ul class="nav-links">
         {nav.map(([label, href]) => (
-          <li><a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></li>
+          <li><a href={href} target={href.endsWith('.pdf') ? '_blank' : undefined} rel={href.endsWith('.pdf') ? 'noopener' : undefined}>{label}</a></li>
         ))}
       </ul>
     </nav>
     <div class="wrapper">
       <header class="sidebar">
-        <p class="site-name"><a href="/">Sansiddho Maity</a></p>
+        <h1 class="site-name"><a href="#top">Sansiddho Maity</a></h1>
         <p class="site-role">
           PhD Student<br />
           Department of Economics<br />

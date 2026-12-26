@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 
 const newsItems = (await getCollection('news'))
   .sort((a, b) => b.data.date.localeCompare(a.data.date))
@@ -11,33 +11,106 @@ function formatNewsDate(isoDate: string) {
   const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   return `${months[parseInt(month) - 1]} ${year}`;
 }
+
+const papers = await Promise.all(
+  (await getCollection('papers'))
+    .sort((a, b) => a.data.sortOrder - b.data.sortOrder)
+    .map(async (p) => ({ ...p.data, Content: (await render(p)).Content }))
+);
+const paperGroups = [
+  ['Work in Progress', 'workinprogress'],
+  ['Revise & Resubmit', 'revise-resubmit'],
+  ['Publications', 'published'],
+]
+  .map(([heading, status]) => ({ heading, items: papers.filter((p) => p.status === status) }))
+  .filter((group) => group.items.length > 0);
+
+const courses = (await getCollection('teaching')).sort((a, b) => a.data.sortOrder - b.data.sortOrder);
 ---
 
 <Base title="Sansiddho Maity">
-  <h1>About</h1>
-  <p>
-    I am a PhD student in Economics at Monash University, supervised by
-    <a href="https://al-haas.github.io/" target="_blank" rel="noopener">Alexander Haas</a>
-    and <a href="https://sites.google.com/site/benjaminwongshijie/home" target="_blank" rel="noopener">Benjamin Wong</a>. My
-    research interests are macroeconomics, macro-finance, monetary policy and financial frictions.
-  </p>
-  <p>
-    My current project measures the news in Federal Reserve announcements that interest rates do not
-    capture. My master's thesis studied how a central bank can use asset purchases to stabilize
-    financial conditions.
-  </p>
+  <section id="about">
+    <h2>About</h2>
+    <p>
+      I am a PhD student in Economics at Monash University, supervised by
+      <a href="https://al-haas.github.io/" target="_blank" rel="noopener">Alexander Haas</a>
+      and <a href="https://sites.google.com/site/benjaminwongshijie/home" target="_blank" rel="noopener">Benjamin Wong</a>. My
+      research interests are macroeconomics, macro-finance, monetary policy and financial frictions.
+    </p>
+    <p>
+      My current project measures the news in Federal Reserve announcements that interest rates do not
+      capture. My master's thesis studied how a central bank can use asset purchases to stabilize
+      financial conditions.
+    </p>
 
-  {newsItems.length > 0 && (
-    <div class="news-section">
-      <h2>News</h2>
-      <ul class="news-list">
-        {newsItems.map((item) => (
-          <li class="news-item">
-            <span class="news-date">{formatNewsDate(item.data.date)}</span>
-            <span class="news-text" set:html={item.data.text} />
-          </li>
+    {newsItems.length > 0 && (
+      <div class="news-section">
+        <h3>News</h3>
+        <ul class="news-list">
+          {newsItems.map((item) => (
+            <li class="news-item">
+              <span class="news-date">{formatNewsDate(item.data.date)}</span>
+              <span class="news-text" set:html={item.data.text} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </section>
+
+  <section id="research">
+    <h2>Research</h2>
+
+    {paperGroups.map(({ heading, items }) => (
+      <div class="papers-group">
+        <h3>{heading}</h3>
+        {items.map(({ Content, ...paper }) => (
+          <div class="paper-item">
+            <p class="paper-title">{paper.title}</p>
+            <p class="paper-meta">
+              {paper.year}
+              {paper.supervisor && ` · Supervised by ${paper.supervisor}`}
+              {paper.venue && ` · ${paper.venue}`}
+              {paper.coauthors && ` · With ${paper.coauthors.join(', ')}`}
+            </p>
+            <div class="paper-links">
+              {paper.paperUrl && <a href={paper.paperUrl} target="_blank" rel="noopener">Paper</a>}
+              {paper.pdfUrl && <a href={paper.pdfUrl} target="_blank" rel="noopener">PDF</a>}
+            </div>
+            <div class="abstract-body">
+              <Content />
+            </div>
+          </div>
         ))}
-      </ul>
+      </div>
+    ))}
+
+    <div class="papers-group">
+      <h3>Research Assistance</h3>
+      <div class="paper-item">
+        <p class="paper-title">Research Assistant to Benjamin Wong</p>
+        <p class="paper-meta">Oct 2026–present · Monash University</p>
+        <p class="ra-text">Data pipeline for Australian Bureau of Statistics releases, and evidence on past Australian downturns for dating business cycles.</p>
+      </div>
+      <div class="paper-item">
+        <p class="paper-title">Research Assistant to Jaai Parasnis</p>
+        <p class="paper-meta">Jun–Aug 2023 · Monash University</p>
+        <p class="ra-text">Literature review on how socioeconomic gaps shape gender gaps in educational outcomes.</p>
+      </div>
     </div>
-  )}
+  </section>
+
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <p>Teaching Associate, Department of Economics, Monash University, 2023–present</p>
+
+    <ul class="course-list">
+      {courses.map(course => (
+        <li>
+          <span>{course.data.courseCode}: {course.data.title}</span>
+          <span class="course-year">{course.data.dateRange}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Base>
