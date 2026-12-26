@@ -36,7 +36,6 @@ const courses = (await getCollection('teaching')).sort((a, b) => a.data.sortOrde
       central banks, and what that means for the wider economy. I am advised by
       <a href="https://al-haas.github.io/" target="_blank" rel="noopener">Alexander Haas</a>
       and <a href="https://sites.google.com/site/benjaminwongshijie/home" target="_blank" rel="noopener">Benjamin Wong</a>.
-      My research interests are macroeconomics, macro-finance, monetary policy and financial frictions.
     </p>
 
     {newsItems.length > 0 && (
@@ -73,9 +72,12 @@ const courses = (await getCollection('teaching')).sort((a, b) => a.data.sortOrde
               {paper.paperUrl && <a href={paper.paperUrl} target="_blank" rel="noopener">Paper</a>}
               {paper.pdfUrl && <a href={paper.pdfUrl} target="_blank" rel="noopener">PDF</a>}
             </div>
-            <div class="abstract-body">
-              <Content />
-            </div>
+            <details class="abstract">
+              <summary>Abstract</summary>
+              <div class="abstract-body">
+                <Content />
+              </div>
+            </details>
           </div>
         ))}
       </div>

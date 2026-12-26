@@ -81,6 +81,9 @@ main section > p + p { margin-top: 14px; }
 .ra-text { font-size: 15px; padding-top: 4px; }
 .paper-links { display: flex; gap: 16px; font-size: 15px; }
 
+.abstract summary { width: fit-content; padding: 2px 0; font-size: 15px; color: var(--accent); cursor: pointer; }
+.abstract summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.abstract summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .abstract-body { font-size: 15px; padding-top: 4px; }
 
 /* Teaching */
