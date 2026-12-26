@@ -7,4 +7,4 @@ supervisor: "Alexander Haas"
 sortOrder: 2
 ---
 
-This paper extends the financial conditions index (FCI) targeting framework of Caballero and Simsek to a central bank with two instruments, the interest rate and asset purchases. I show how a central bank can reach the first-best macroeconomic outcome by using both instruments together, and I derive the conditions under which this approach dominates conventional monetary policy.
+When financial markets are noisy, a central bank that sets only the interest rate cannot stabilize both output and financial conditions. This paper adds asset purchases to the financial conditions targeting framework of Caballero, Caravello and Simsek (2024). I show that asset purchases can absorb the noise directly, which leaves the interest rate free to stabilize output. With both instruments, the central bank reaches the first-best outcome in the model.

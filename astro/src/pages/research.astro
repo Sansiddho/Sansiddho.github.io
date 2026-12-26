@@ -11,7 +11,7 @@ const rendered = await Promise.all(papers.map(async p => ({ id: p.id, content: (
 const contentMap = Object.fromEntries(rendered.map(r => [r.id, r.content]));
 ---
 
-<Base title="Research — Sansiddho Maity" description="Research in monetary policy, macro-finance, and financial conditions targeting.">
+<Base title="Research — Sansiddho Maity" description="Research on monetary policy, financial markets and macro-finance.">
   <h1>Research</h1>
 
   {wip.length > 0 && (
@@ -31,12 +31,9 @@ const contentMap = Object.fromEntries(rendered.map(r => [r.id, r.content]));
               {paper.data.paperUrl && <a href={paper.data.paperUrl} target="_blank" rel="noopener">Paper</a>}
               {paper.data.pdfUrl && <a href={paper.data.pdfUrl} target="_blank" rel="noopener">PDF</a>}
             </div>
-            <details class="abstract">
-              <summary>{paper.data.summaryLabel}</summary>
-              <div class="abstract-body">
-                <Content />
-              </div>
-            </details>
+            <div class="abstract-body">
+              <Content />
+            </div>
           </div>
         );
       })}
@@ -60,12 +57,9 @@ const contentMap = Object.fromEntries(rendered.map(r => [r.id, r.content]));
               {paper.data.paperUrl && <a href={paper.data.paperUrl} target="_blank" rel="noopener">Paper</a>}
               {paper.data.pdfUrl && <a href={paper.data.pdfUrl} target="_blank" rel="noopener">PDF</a>}
             </div>
-            <details class="abstract">
-              <summary>{paper.data.summaryLabel}</summary>
-              <div class="abstract-body">
-                <Content />
-              </div>
-            </details>
+            <div class="abstract-body">
+              <Content />
+            </div>
           </div>
         );
       })}
@@ -89,12 +83,9 @@ const contentMap = Object.fromEntries(rendered.map(r => [r.id, r.content]));
               {paper.data.paperUrl && <a href={paper.data.paperUrl} target="_blank" rel="noopener">Paper</a>}
               {paper.data.pdfUrl && <a href={paper.data.pdfUrl} target="_blank" rel="noopener">PDF</a>}
             </div>
-            <details class="abstract">
-              <summary>{paper.data.summaryLabel}</summary>
-              <div class="abstract-body">
-                <Content />
-              </div>
-            </details>
+            <div class="abstract-body">
+              <Content />
+            </div>
           </div>
         );
       })}
@@ -111,7 +102,7 @@ const contentMap = Object.fromEntries(rendered.map(r => [r.id, r.content]));
     <div class="paper-item">
       <p class="paper-title">Research Assistant to Jaai Parasnis</p>
       <p class="paper-meta">Jun–Aug 2023 · Monash University</p>
-      <p class="ra-text">Literature review on socioeconomic disparities and gender gaps in educational outcomes.</p>
+      <p class="ra-text">Literature review on how socioeconomic gaps shape gender gaps in educational outcomes.</p>
     </div>
   </div>
 </Base>

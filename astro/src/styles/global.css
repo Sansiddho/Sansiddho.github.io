@@ -20,7 +20,7 @@ html {
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
-a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* ── Layout: sidebar on the left, content on the right ── */
 .wrapper {
@@ -69,6 +69,7 @@ main { padding-top: 6px; }
 main h1 { font-size: 22px; line-height: 1.3; margin-bottom: 14px; }
 main h2 { font-size: 17px; line-height: 1.3; margin: 32px 0 10px; }
 main p { max-width: 640px; }
+main > p + p { margin-top: 14px; }
 
 /* Research */
 .paper-item { margin-bottom: 26px; }
@@ -77,18 +78,7 @@ main p { max-width: 640px; }
 .ra-text { font-size: 15px; padding-top: 4px; }
 .paper-links { display: flex; gap: 16px; font-size: 15px; }
 
-details.abstract summary {
-  display: inline-block;
-  padding: 4px 0;
-  font-size: 15px;
-  color: var(--accent);
-  cursor: pointer;
-  list-style: none;
-}
-details.abstract summary::-webkit-details-marker { display: none; }
-details.abstract summary::before { content: '[+] '; }
-details.abstract[open] summary::before { content: '[\2212] '; }
-.abstract-body { font-size: 15px; color: var(--muted); padding-top: 4px; }
+.abstract-body { font-size: 15px; padding-top: 4px; }
 
 /* Teaching */
 .course-list { list-style: none; margin-top: 24px; max-width: 640px; }

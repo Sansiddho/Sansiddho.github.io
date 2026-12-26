@@ -11,7 +11,6 @@ const papers = defineCollection({
     paperUrl: z.string().url().optional(),
     pdfUrl: z.string().optional(),
     supervisor: z.string().optional(),
-    summaryLabel: z.string().default('Abstract'),
     coauthors: z.array(z.string()).optional(),
     sortOrder: z.number().default(0),
   }),
